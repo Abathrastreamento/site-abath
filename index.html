@@ -1,0 +1,295 @@
+<title>Abath Rastreamento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Página inicial de uma empresa de rastreamento veicular de Embu das Artes. Mostra um painel azul-escuro com carro e celular com mapa, recursos, quatro planos de preço e como funciona. Parecida com sites de seguradoras e rastreadores GPS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Conceito: noite na cidade (azul-marinho + azul elétrico) no topo e no "como funciona"; faixas claras para recursos e planos. Verde só no WhatsApp. */
+:root {
+  --noite: #0a1730;
+  --noite-2: #0e2347;
+  --azul: #1677ff;
+  --azul-claro: #4cb2ff;
+  --gelo: #eef4fd;
+  --papel: #ffffff;
+  --tinta: #0b1f3f;
+  --tinta-2: #4a5b78;
+  --verde: #1fb84a;
+  --verde-2: #0f8f35;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --texto: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--noite); color: #fff; font-family: var(--texto); font-size: 16px; line-height: 1.55; }
+a { color: inherit; text-decoration: none; }
+img, svg { max-width: 100%; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+
+/* ---------- Topo ---------- */
+.topo { background: linear-gradient(180deg, #071226 0%, var(--noite) 60%, var(--noite-2) 100%); position: relative; overflow: hidden; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; position: relative; z-index: 5; }
+.logo img { display: block; height: 62px; width: auto; }
+.menu { display: flex; align-items: center; gap: 26px; }
+.menu a { font-weight: 500; font-size: 15px; color: #dbe7fb; padding: 8px 0; border-bottom: 2px solid transparent; }
+.menu a:hover, .menu a.ativo { color: #fff; border-color: var(--azul-claro); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--display); font-weight: 700; border-radius: 999px; padding: 14px 26px; border: 2px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; cursor: pointer; font-size: 16px; }
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible, .menu a:focus-visible, .botao-menu:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 3px; }
+.btn-zap { background: linear-gradient(180deg, #2bd45e, var(--verde-2)); color: #fff; box-shadow: 0 8px 22px rgba(31, 184, 74, .35); }
+.btn-pequeno { padding: 10px 18px; font-size: 14px; }
+.btn-claro { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+.btn-claro:hover { background: rgba(255,255,255,.08); }
+.botao-menu { display: none; background: transparent; border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 10px; width: 44px; height: 44px; font-size: 22px; cursor: pointer; }
+
+.heroi { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px; align-items: center; padding-block: 28px 56px; position: relative; z-index: 2; }
+.heroi > div:first-child { position: relative; z-index: 4; }
+.heroi h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); line-height: 1.04; font-weight: 800; letter-spacing: -.02em; }
+.heroi h1 em { font-style: normal; color: var(--azul-claro); }
+.heroi p.lead { font-size: clamp(1.05rem, 1.8vw, 1.25rem); color: #d3e0f5; max-width: 30em; margin: 22px 0 28px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 14px; }
+.selos { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 34px 0 0; padding: 0; list-style: none; }
+.selos li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.25; color: #dbe7fb; }
+.selos svg { width: 34px; height: 34px; flex: none; }
+.nota { font-size: 12.5px; color: #8fa6c8; margin: 14px 0 0; }
+
+.cena { position: relative; }
+.cena img { display: block; width: calc(100% + 40px); max-width: none; height: auto; margin-right: -40px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%); mask-composite: intersect; }
+
+/* ---------- Recursos ---------- */
+.faixa-clara { background: var(--papel); color: var(--tinta); padding-block: 64px; }
+.titulo { text-align: center; max-width: 40em; margin: 0 auto 38px; }
+.titulo h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -.015em; }
+.titulo p { margin: 10px 0 0; color: var(--tinta-2); font-size: 1.08rem; }
+.recursos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.recursos li { background: var(--gelo); border-radius: 18px; padding: 26px 22px; text-align: center; }
+.recursos svg { width: 52px; height: 52px; margin-bottom: 12px; }
+.recursos h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; }
+.recursos p { margin: 0; color: var(--tinta-2); font-size: .98rem; }
+
+/* ---------- Planos ---------- */
+.faixa-gelo { background: linear-gradient(180deg, #dfeafb, var(--gelo)); color: var(--tinta); padding-block: 64px 72px; }
+.planos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.plano { background: var(--papel); border-radius: 20px; padding: 30px 22px 24px; box-shadow: 0 10px 30px rgba(14, 35, 71, .1); display: flex; flex-direction: column; position: relative; border: 2px solid transparent; }
+.plano.destaque { border-color: var(--azul); box-shadow: 0 16px 38px rgba(22, 119, 255, .25); }
+.plano .etiqueta { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--azul); color: #fff; font-size: 12.5px; font-weight: 700; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
+.plano h3 { font-size: 1.3rem; font-weight: 800; text-align: center; }
+.plano .sub { text-align: center; color: var(--tinta-2); font-size: .85rem; min-height: 1.3em; margin: 2px 0 0; }
+.preco { text-align: center; font-family: var(--display); margin: 14px 0 18px; }
+.preco small { font-size: 1rem; font-weight: 600; }
+.preco strong { font-size: 2.3rem; font-weight: 800; letter-spacing: -.02em; }
+.preco span { font-size: .95rem; color: var(--tinta-2); font-family: var(--texto); }
+.plano ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; flex: 1; }
+.plano li { display: flex; gap: 9px; font-size: .95rem; line-height: 1.35; }
+.plano li svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.plano .btn { width: 100%; }
+.btn-contorno { border-color: var(--azul); color: var(--azul); background: #fff; }
+.btn-contorno:hover { background: var(--azul); color: #fff; }
+.btn-cheio { background: var(--azul); color: #fff; box-shadow: 0 8px 20px rgba(22,119,255,.35); }
+.rodape-planos { text-align: center; margin: 26px 0 0; color: var(--tinta-2); font-size: .95rem; }
+.rodape-planos a { color: var(--azul); font-weight: 700; }
+
+/* ---------- Como funciona ---------- */
+.como { background: radial-gradient(900px 340px at 85% 0%, rgba(22,119,255,.28), transparent 70%), var(--noite); padding-block: 64px; }
+.como .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: 36px; align-items: center; }
+.como h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; }
+.como .intro p { color: #cfdcf2; margin: 12px 0 22px; }
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.passos li { position: relative; background: rgba(255,255,255,.05); border: 1px solid rgba(124,176,255,.22); border-radius: 18px; padding: 24px 20px 22px; }
+.passos li::before { counter-increment: p; content: counter(p); position: absolute; top: -16px; left: 18px; width: 34px; height: 34px; border-radius: 50%; background: var(--azul); color: #fff; font-family: var(--display); font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 5px rgba(22,119,255,.25); }
+.passos svg { width: 54px; height: 54px; margin-bottom: 10px; }
+.passos h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.passos p { margin: 0; color: #bccbe6; font-size: .95rem; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: #071226; border-top: 1px solid rgba(124,176,255,.18); padding-block: 30px; }
+.rodape .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 22px 36px; align-items: center; }
+.rodape .logo img { height: 52px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: #c7d6ee; }
+.rodape nav a:hover { color: #fff; }
+.contato { text-align: right; font-size: 14px; color: #9fb4d6; display: grid; gap: 6px; justify-items: end; }
+.contato a.zap { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.contato a.zap svg { width: 28px; height: 28px; }
+
+@media (max-width: 960px) {
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px)); background: rgba(7,18,38,.97); border-bottom: 1px solid rgba(124,176,255,.2); }
+  .menu.aberto { display: flex; }
+  .menu a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .menu .btn { margin-top: 14px; }
+  .botao-menu { display: block; }
+  .heroi { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+  .cena { max-width: 600px; margin: 8px auto 0; width: 100%; overflow: hidden; }
+  .cena img { width: 100%; margin: 0; }
+  .recursos, .planos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .como .wrap { grid-template-columns: minmax(0, 1fr); }
+  .rodape .wrap { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
+  .contato { text-align: center; justify-items: center; }
+  .rodape nav { justify-content: center; }
+}
+@media (max-width: 620px) {
+  .logo img { height: 50px; }
+  .recursos, .planos, .passos { grid-template-columns: minmax(0, 1fr); }
+  .passos { gap: 30px; }
+  .acoes .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+
+<header class="topo" id="inicio">
+  <div class="wrap">
+    <div class="barra">
+      <a class="logo" href="https://abathrastreamento.com.br/" aria-label="Abath Rastreamento, página inicial"><img src="logo.png" alt="Abath Rastreamento" width="640" height="200"></a>
+      <button class="botao-menu" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a class="ativo" href="#inicio">Início</a>
+        <a href="#planos">Planos</a>
+        <a href="#como">Como funciona</a>
+        <a href="https://abathrastreamento.com.br/assistencia/">Assistência 24h</a>
+        <a href="https://abathrastreamento.com.br/area_cliente/">Área do Cliente</a>
+        <a class="btn btn-zap btn-pequeno" href="https://wa.me/5511944874008?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20rastreamento." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3.2 29l7.1-2.1a12.6 12.6 0 0 0 5.7 1.4C23 28.3 28.6 22.7 28.6 15.8 28.6 8.7 23 3 16 3Zm0 22.9c-1.8 0-3.6-.5-5.100-1.400l-.4-.2-4.200 1.200 1.300-4-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.700 9.900 10.300 5.300 16 5.300s10.300 4.600 10.300 10.300S21.700 25.900 16 25.900Zm5.600-7.700c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.5-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3 1.200 3 .800 3.600.8.600-.1 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400-.100-.1-.3-.2-.6-.3Z"/></svg>
+          Contratar pelo WhatsApp
+        </a>
+      </nav>
+    </div>
+
+    <div class="heroi">
+      <div>
+        <h1>Seu veículo <em>protegido.</em><br>Você no <em>controle.</em></h1>
+        <p class="lead">Acompanhe a localização, consulte trajetos e tenha recursos de bloqueio diretamente pelo celular.</p>
+        <div class="acoes">
+          <a class="btn btn-zap" href="https://wa.me/5511944874008?text=Ol%C3%A1!%20Quero%20proteger%20meu%20ve%C3%ADculo." target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3.2 29l7.1-2.1a12.6 12.6 0 0 0 5.7 1.4C23 28.3 28.6 22.700 28.600 15.800 28.600 8.700 23 3 16 3Zm0 22.900c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.200 1.200 1.300-4-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.700 9.900 10.300 5.300 16 5.300s10.300 4.600 10.300 10.300S21.700 25.900 16 25.900Zm5.600-7.700c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.5-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3 1.200 3 .800 3.600.8.600-.1 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400-.100-.1-.3-.2-.6-.3Z"/></svg>
+            Quero proteger meu veículo
+          </a>
+          <a class="btn btn-claro" href="#planos">Conheça nossos planos</a>
+        </div>
+        <ul class="selos">
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 7 9v10c0 8.500 5.500 14.500 13 17 7.500-2.500 13-8.500 13-17V9L20 4Z" fill="none" stroke="#4cb2ff" stroke-width="2.500" stroke-linejoin="round"/><path d="m13.500 20.500 4.500 4.500 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Segurança<br>em tempo real</li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#4cb2ff" stroke-width="2.500"/><text x="20" y="24.500" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="12" fill="#fff">24h</text></svg>Assistência<br>24h*</li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 12h24v16H8z" fill="none" stroke="#4cb2ff" stroke-width="2.500" stroke-linejoin="round"/><path d="m12 20 5 5 11-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem<br>fidelidade</li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="6" fill="none" stroke="#4cb2ff" stroke-width="2.500"/><path d="M8 33c1-7 6-10 12-10s11 3 12 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Suporte<br>especializado</li>
+        </ul>
+        <p class="nota">*Assistência 24h inclusa no plano Premium +.</p>
+      </div>
+
+      <div class="cena"><img src="hero.jpg" width="663" height="450" alt="Carro na cidade à noite e celular mostrando o veículo no mapa em tempo real"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="faixa-clara" aria-labelledby="t-recursos">
+    <div class="wrap">
+      <div class="titulo"><h2 id="t-recursos">Controle na palma da sua mão</h2><p>Tecnologia e praticidade para você acompanhar seu veículo em todos os momentos.</p></div>
+      <ul class="recursos">
+        <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 4C16.600 4 9 11.300 9 20.500 9 33 26 48 26 48s17-15 17-27.500C43 11.300 35.400 4 26 4Z" fill="#1677ff"/><circle cx="26" cy="20" r="6.500" fill="#fff"/></svg><h3>Localização em tempo real</h3><p>Saiba onde seu veículo está, a qualquer momento.</p></li>
+        <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="12" cy="40" r="6" fill="none" stroke="#1677ff" stroke-width="4"/><circle cx="40" cy="12" r="6" fill="none" stroke="#1677ff" stroke-width="4"/><path d="M17 37c10-2 4-14 12-17 3-1 5-3 5-3" fill="none" stroke="#1677ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 0"/></svg><h3>Histórico de trajetos</h3><p>Revise seus percursos e tenha mais controle.</p></li>
+        <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M17 23v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#1677ff" stroke-width="5" stroke-linecap="round"/><rect x="10" y="22" width="32" height="26" rx="6" fill="#1677ff"/><circle cx="26" cy="33" r="3.500" fill="#fff"/><rect x="24.500" y="34" width="3" height="8" rx="1.500" fill="#fff"/></svg><h3>Bloqueio remoto</h3><p>Impeça o uso do veículo pelo celular.</p></li>
+        <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 5a3 3 0 0 1 3 3v1.500c6 1.300 10 6.500 10 13V30l4 6v2H9v-2l4-6v-7.500c0-6.500 4-11.700 10-13V8a3 3 0 0 1 3-3Z" fill="#1677ff"/><path d="M20 42a6 6 0 0 0 12 0Z" fill="#1677ff"/></svg><h3>Alertas inteligentes</h3><p>Receba notificações de movimentação e muito mais.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa-gelo" id="planos" aria-labelledby="t-planos">
+    <div class="wrap">
+      <div class="titulo"><h2 id="t-planos">Escolha o plano ideal para você</h2><p>Planos flexíveis, sem fidelidade e com o melhor custo-benefício.</p></div>
+      <ul class="planos">
+        <li class="plano">
+          <h3>Light</h3><p class="sub">Para começar</p>
+          <div class="preco"><small>R$</small> <strong>29,99</strong><span>/mês</span></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rastreamento em tempo real</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Localização pelo aplicativo</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Histórico de trajetos</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Monitoramento 24h</li>
+          </ul>
+          <a class="btn btn-contorno" href="https://wa.me/5511944874008?text=Ol%C3%A1!%20Quero%20contratar%20o%20plano%20Light." target="_blank" rel="noopener">Contratar agora</a>
+        </li>
+        <li class="plano destaque">
+          <span class="etiqueta">Mais escolhido</span>
+          <h3>Básico</h3><p class="sub">Tudo do Light, mais:</p>
+          <div class="preco"><small>R$</small> <strong>39,99</strong><span>/mês</span></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bloqueio do veículo pelo aplicativo</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Controle total do veículo</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Alertas no celular</li>
+          </ul>
+          <a class="btn btn-cheio" href="https://wa.me/5511944874008?text=Ol%C3%A1!%20Quero%20contratar%20o%20plano%20B%C3%A1sico." target="_blank" rel="noopener">Contratar agora</a>
+        </li>
+        <li class="plano">
+          <h3>Premium</h3><p class="sub">Tudo do Básico, mais:</p>
+          <div class="preco"><small>R$</small> <strong>49,99</strong><span>/mês</span></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bloqueio por WhatsApp e SMS</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Alertas personalizados</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cerca eletrônica</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Função antifurto</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Suporte prioritário</li>
+          </ul>
+          <a class="btn btn-contorno" href="https://wa.me/5511944874008?text=Ol%C3%A1!%20Quero%20contratar%20o%20plano%20Premium." target="_blank" rel="noopener">Contratar agora</a>
+        </li>
+        <li class="plano">
+          <h3>Premium +</h3><p class="sub">Proteção total</p>
+          <div class="preco"><small>R$</small> <strong>69,99</strong><span>/mês</span></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tudo do Premium</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Assistência 24h</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reboque, chaveiro e pane seca</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fb84a"/><path d="m5.500 10.300 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Auxílio de bateria</li>
+          </ul>
+          <a class="btn btn-contorno" href="https://wa.me/5511944874008?text=Ol%C3%A1!%20Quero%20contratar%20o%20plano%20Premium%20%2B." target="_blank" rel="noopener">Contratar agora</a>
+        </li>
+      </ul>
+      <p class="rodape-planos">Sem fidelidade. Dúvidas sobre a assistência 24h? <a href="https://abathrastreamento.com.br/assistencia/">Veja os serviços e as condições</a>.</p>
+    </div>
+  </section>
+
+  <section class="como" id="como" aria-labelledby="t-como">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="t-como">Como funciona?</h2>
+        <p>Em poucos passos, você já está protegido.</p>
+        <a class="btn btn-zap btn-pequeno" href="https://wa.me/5511944874008?text=Ol%C3%A1!%20Quero%20saber%20como%20funciona%20o%20rastreamento." target="_blank" rel="noopener">Falar com um especialista</a>
+      </div>
+      <ol class="passos">
+        <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="9" y="12" width="36" height="30" rx="7" fill="#12305e" stroke="#4cb2ff" stroke-width="2.500"/><circle cx="27" cy="27" r="6" fill="#4cb2ff"/><path d="M15 12V8m24 4V8" stroke="#4cb2ff" stroke-width="2.500" stroke-linecap="round"/></svg><h3>Instalação</h3><p>Conectamos o rastreador no seu veículo.</p></li>
+        <li><svg viewBox="0 0 54 54" aria-hidden="true"><rect x="15" y="5" width="24" height="44" rx="6" fill="#12305e" stroke="#4cb2ff" stroke-width="2.500"/><rect x="20" y="12" width="14" height="24" rx="2" fill="#1d7bff" opacity=".35"/><circle cx="27" cy="43" r="2.200" fill="#4cb2ff"/></svg><h3>Acesso</h3><p>Você recebe o acesso ao aplicativo e à plataforma.</p></li>
+        <li><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4C18 4 11 11 11 19.500 11 31 27 50 27 50s16-19 16-30.500C43 11 36 4 27 4Z" fill="#1d7bff"/><circle cx="27" cy="19" r="6" fill="#fff"/></svg><h3>Controle total</h3><p>Acompanhe e gerencie seu veículo quando quiser.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Voltar ao topo"><img src="logo.png" alt="Abath Rastreamento" width="640" height="200"></a>
+    <nav aria-label="Rodapé">
+      <a href="#inicio">Início</a><a href="#planos">Planos</a><a href="#como">Como funciona</a>
+      <a href="https://abathrastreamento.com.br/assistencia/">Assistência 24h</a>
+      <a href="https://abathrastreamento.com.br/area_cliente/">Área do Cliente</a>
+      <a href="https://webmail.abathrastreamento.com.br">E-mail</a>
+    </nav>
+    <div class="contato">
+      <a class="zap" href="https://wa.me/5511944874008" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1fb84a"/><path fill="#fff" d="M16 6.500c-5.200 0-9.400 4.200-9.400 9.300 0 1.800.5 3.500 1.400 4.900L6.700 25l4.500-1.300a9.500 9.500 0 0 0 4.800 1.300c5.200 0 9.400-4.200 9.400-9.300S21.200 6.500 16 6.500Zm4.700 12.500c-.2.600-1.200 1.100-1.700 1.200-.4 0-.9.200-2.900-.6-2.400-1-3.900-3.400-4-3.600-.1-.2-1-1.300-1-2.500s.6-1.800.9-2c.2-.2.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.3.300c-.1.100-.3.300-.1.600.2.300.8 1.200 1.700 2 1.100 1 2 1.300 2.300 1.400.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400Z"/></svg>
+        (11) 94487-4008
+      </a>
+      <span>CNPJ: 55.411.658/0001-88 · Embu das Artes - SP</span>
+      <span>© 2026 Abath Rastreamento. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var botao = document.getElementById('botao-menu'), menu = document.getElementById('menu');
+  botao.addEventListener('click', function () {
+    var aberto = menu.classList.toggle('aberto');
+    botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    botao.textContent = aberto ? '✕' : '☰';
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { menu.classList.remove('aberto'); botao.setAttribute('aria-expanded', 'false'); botao.textContent = '☰'; }
+  });
+</script>
