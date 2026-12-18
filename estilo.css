@@ -155,7 +155,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
 .caixa-contato p { margin: 0 0 16px; color: #cfdcf2; }
 .caixa-contato .telefone { font-family: var(--display); font-weight: 800; font-size: 1.7rem; color: #fff; display: block; margin-bottom: 4px; }
 .caixa-contato .acoes { margin-top: 16px; }
-.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 22px; max-width: 880px; margin: 0 auto; padding: 0; list-style: none; }
 .apps li { background: var(--papel); border-radius: 20px; padding: 26px 22px; box-shadow: 0 10px 30px rgba(14, 35, 71, .1); display: flex; flex-direction: column; gap: 12px; color: var(--tinta); }
 .apps .logo-app { height: 90px; display: grid; place-items: center; background: var(--gelo); border-radius: 14px; padding: 12px; }
 .apps .logo-app img { max-height: 66px; max-width: 100%; width: auto; object-fit: contain; }
@@ -169,7 +169,6 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
 .ajuda-app p { margin: 0 0 14px; }
 @media (max-width: 960px) {
   .servicos, .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .apps { gap: 26px 18px; }
   .condicoes .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
