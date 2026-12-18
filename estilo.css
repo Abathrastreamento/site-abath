@@ -155,17 +155,21 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
 .caixa-contato p { margin: 0 0 16px; color: #cfdcf2; }
 .caixa-contato .telefone { font-family: var(--display); font-weight: 800; font-size: 1.7rem; color: #fff; display: block; margin-bottom: 4px; }
 .caixa-contato .acoes { margin-top: 16px; }
-.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
 .apps li { background: var(--papel); border-radius: 20px; padding: 26px 22px; box-shadow: 0 10px 30px rgba(14, 35, 71, .1); display: flex; flex-direction: column; gap: 12px; color: var(--tinta); }
 .apps .logo-app { height: 90px; display: grid; place-items: center; background: var(--gelo); border-radius: 14px; padding: 12px; }
 .apps .logo-app img { max-height: 66px; max-width: 100%; width: auto; object-fit: contain; }
 .apps h3 { font-size: 1.25rem; font-weight: 800; text-align: center; }
 .apps p { margin: 0; color: var(--tinta-2); text-align: center; font-size: .95rem; flex: 1; }
 .apps .btn { width: 100%; }
+.apps li { position: relative; }
+.apps .destaque-app { border: 2px solid var(--azul); box-shadow: 0 16px 38px rgba(22, 119, 255, .25); }
+.apps .novo { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--azul); color: #fff; font-size: 12.5px; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
 .ajuda-app { margin: 30px auto 0; max-width: 40em; text-align: center; color: var(--tinta-2); }
 .ajuda-app p { margin: 0 0 14px; }
 @media (max-width: 960px) {
   .servicos, .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apps { gap: 26px 18px; }
   .condicoes .wrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
